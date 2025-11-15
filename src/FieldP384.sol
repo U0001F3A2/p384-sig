@@ -10,7 +10,6 @@ import "./LibMath.sol";
  *      P-384 prime: 2^384 - 2^128 - 2^96 + 2^32 - 1
  */
 contract FieldP384 {
-
     // Field order prime number p
     uint256 constant phi = 0xffffffffffffffffffffffffffffffff;
     uint256 constant plo = 0xfffffffffffffffffffffffffffffffeffffffff0000000000000000ffffffff;
@@ -28,12 +27,7 @@ contract FieldP384 {
      * @return hi High 128 bits of result
      * @return lo Low 256 bits of result
      */
-    function fadd(
-        uint256 ahi, uint256 alo,
-        uint256 bhi, uint256 blo)
-        public pure
-        returns (uint256 hi, uint256 lo)
-    {
+    function fadd(uint256 ahi, uint256 alo, uint256 bhi, uint256 blo) public pure returns (uint256 hi, uint256 lo) {
         assembly {
             hi := add(ahi, bhi)
             lo := add(alo, blo)
@@ -60,12 +54,7 @@ contract FieldP384 {
      * @return hi High 128 bits of result
      * @return lo Low 256 bits of result
      */
-    function fsub(
-        uint256 ahi, uint256 alo,
-        uint256 bhi, uint256 blo)
-        public pure
-        returns (uint256 hi, uint256 lo)
-    {
+    function fsub(uint256 ahi, uint256 alo, uint256 bhi, uint256 blo) public pure returns (uint256 hi, uint256 lo) {
         assembly {
             hi := sub(ahi, bhi)
             lo := sub(alo, blo)
@@ -73,7 +62,7 @@ contract FieldP384 {
         }
 
         // Reduce mod prime if result is negative
-        if (hi > 2**255) {
+        if (hi > 2 ** 255) {
             // Add prime
             assembly {
                 hi := add(hi, 0xffffffffffffffffffffffffffffffff)
@@ -90,11 +79,7 @@ contract FieldP384 {
      * @return hi High 128 bits of result
      * @return lo Low 256 bits of result
      */
-    function fsqr(
-        uint256 ahi, uint256 alo)
-        public view
-        returns (uint256 hi, uint256 lo)
-    {
+    function fsqr(uint256 ahi, uint256 alo) public view returns (uint256 hi, uint256 lo) {
         (hi, lo) = LibMath.sqrmod384(ahi, alo, phi, plo);
     }
 
@@ -107,12 +92,7 @@ contract FieldP384 {
      * @return hi High 128 bits of result
      * @return lo Low 256 bits of result
      */
-    function fmul(
-        uint256 ahi, uint256 alo,
-        uint256 bhi, uint256 blo)
-        public view
-        returns (uint256 hi, uint256 lo)
-    {
+    function fmul(uint256 ahi, uint256 alo, uint256 bhi, uint256 blo) public view returns (uint256 hi, uint256 lo) {
         uint256 r0;
         uint256 r1;
         uint256 r2;
@@ -151,17 +131,16 @@ contract FieldP384 {
      * @return hi High 128 bits of result
      * @return lo Low 256 bits of result
      */
-    function finv(
-        uint256 ahi, uint256 alo)
-        public view
-        returns (uint256 hi, uint256 lo)
-    {
+    function finv(uint256 ahi, uint256 alo) public view returns (uint256 hi, uint256 lo) {
         // Use EIP-198 BigModExp precompile
         // Compute a^(p-2) mod p using Fermat-Euler-Carmichael theorem
         (hi, lo) = LibMath.powmod384(
-            ahi, alo,  // Base
-            chi, clo,  // Exponent (p-2)
-            phi, plo   // Modulus (p)
+            ahi,
+            alo, // Base
+            chi,
+            clo, // Exponent (p-2)
+            phi,
+            plo // Modulus (p)
         );
     }
 }

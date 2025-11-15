@@ -10,7 +10,6 @@ import "./LibMath.sol";
  *      Generator order n for P-384 curve
  */
 contract FieldO384 {
-
     // Generator order prime number n
     uint256 constant ohi = 0xffffffffffffffffffffffffffffffff;
     uint256 constant olo = 0xffffffffffffffffc7634d81f4372ddf581a0db248b0a77aecec196accc52973;
@@ -28,12 +27,7 @@ contract FieldO384 {
      * @return hi High 128 bits of result
      * @return lo Low 256 bits of result
      */
-    function oadd(
-        uint256 ahi, uint256 alo,
-        uint256 bhi, uint256 blo)
-        public pure
-        returns (uint256 hi, uint256 lo)
-    {
+    function oadd(uint256 ahi, uint256 alo, uint256 bhi, uint256 blo) public pure returns (uint256 hi, uint256 lo) {
         assembly {
             hi := add(ahi, bhi)
             lo := add(alo, blo)
@@ -60,12 +54,7 @@ contract FieldO384 {
      * @return hi High 128 bits of result
      * @return lo Low 256 bits of result
      */
-    function osub(
-        uint256 ahi, uint256 alo,
-        uint256 bhi, uint256 blo)
-        public pure
-        returns (uint256 hi, uint256 lo)
-    {
+    function osub(uint256 ahi, uint256 alo, uint256 bhi, uint256 blo) public pure returns (uint256 hi, uint256 lo) {
         assembly {
             hi := sub(ahi, bhi)
             lo := sub(alo, blo)
@@ -73,7 +62,7 @@ contract FieldO384 {
         }
 
         // Reduce mod n if result is negative
-        if (hi > 2**255) {
+        if (hi > 2 ** 255) {
             // Add order
             assembly {
                 hi := add(hi, 0xffffffffffffffffffffffffffffffff)
@@ -90,11 +79,7 @@ contract FieldO384 {
      * @return hi High 128 bits of result
      * @return lo Low 256 bits of result
      */
-    function osqr(
-        uint256 ahi, uint256 alo)
-        public view
-        returns (uint256 hi, uint256 lo)
-    {
+    function osqr(uint256 ahi, uint256 alo) public view returns (uint256 hi, uint256 lo) {
         (hi, lo) = LibMath.sqrmod384(ahi, alo, ohi, olo);
     }
 
@@ -107,12 +92,7 @@ contract FieldO384 {
      * @return hi High 128 bits of result
      * @return lo Low 256 bits of result
      */
-    function omul(
-        uint256 ahi, uint256 alo,
-        uint256 bhi, uint256 blo)
-        public view
-        returns (uint256 hi, uint256 lo)
-    {
+    function omul(uint256 ahi, uint256 alo, uint256 bhi, uint256 blo) public view returns (uint256 hi, uint256 lo) {
         uint256 r0;
         uint256 r1;
         uint256 r2;
@@ -150,17 +130,16 @@ contract FieldO384 {
      * @return hi High 128 bits of result
      * @return lo Low 256 bits of result
      */
-    function oinv(
-        uint256 ahi, uint256 alo)
-        public view
-        returns (uint256 hi, uint256 lo)
-    {
+    function oinv(uint256 ahi, uint256 alo) public view returns (uint256 hi, uint256 lo) {
         // Use EIP-198 BigModExp precompile
         // Compute a^(n-2) mod n using Fermat-Euler-Carmichael theorem
         (hi, lo) = LibMath.powmod384(
-            ahi, alo,   // Base
-            ochi, oclo, // Exponent (n-2)
-            ohi, olo    // Modulus (n)
+            ahi,
+            alo, // Base
+            ochi,
+            oclo, // Exponent (n-2)
+            ohi,
+            olo // Modulus (n)
         );
     }
 }

@@ -7,7 +7,6 @@ pragma solidity ^0.8.19;
  * @dev Ported from estid-sig (github.com/LogvinovLeon/estid-sig)
  */
 library LibMath {
-
     /**
      * @notice Multiply two 256-bit numbers and return 512-bit result
      * @param a First operand
@@ -15,10 +14,7 @@ library LibMath {
      * @return hi High 256 bits of result
      * @return lo Low 256 bits of result
      */
-    function mul512(uint256 a, uint256 b)
-        internal pure
-        returns (uint256 hi, uint256 lo)
-    {
+    function mul512(uint256 a, uint256 b) internal pure returns (uint256 hi, uint256 lo) {
         assembly {
             let mm := mulmod(a, b, not(0))
             lo := mul(a, b)
@@ -35,11 +31,7 @@ library LibMath {
      * @return r1 Next 256 bits
      * @return r0 Lowest 256 bits
      */
-    function sqr384(
-        uint256 ahi, uint256 alo)
-        internal view
-        returns (uint256 r3, uint256 r2, uint256 r1, uint256 r0)
-    {
+    function sqr384(uint256 ahi, uint256 alo) internal view returns (uint256 r3, uint256 r2, uint256 r1, uint256 r0) {
         assembly {
             let o := mload(0x40)
             mstore(add(o, 0x000), 0x40) // Length of base
@@ -71,10 +63,9 @@ library LibMath {
      * @return hi High 128 bits of result
      * @return lo Low 256 bits of result
      */
-    function mod768x384(
-        uint256 a2, uint256 a1, uint256 a0,
-        uint256 mhi, uint256 mlo)
-        internal view
+    function mod768x384(uint256 a2, uint256 a1, uint256 a0, uint256 mhi, uint256 mlo)
+        internal
+        view
         returns (uint256 hi, uint256 lo)
     {
         assembly {
@@ -106,11 +97,9 @@ library LibMath {
      * @return hi High 128 bits of result
      * @return lo Low 256 bits of result
      */
-    function sqrmod384(
-        uint256 bhi, uint256 blo,
-        uint256 mhi, uint256 mlo
-    )
-        internal view
+    function sqrmod384(uint256 bhi, uint256 blo, uint256 mhi, uint256 mlo)
+        internal
+        view
         returns (uint256 hi, uint256 lo)
     {
         assembly {
@@ -144,12 +133,9 @@ library LibMath {
      * @return hi High 128 bits of result
      * @return lo Low 256 bits of result
      */
-    function powmod384(
-        uint256 bhi, uint256 blo,
-        uint256 ehi, uint256 elo,
-        uint256 mhi, uint256 mlo
-    )
-        internal view
+    function powmod384(uint256 bhi, uint256 blo, uint256 ehi, uint256 elo, uint256 mhi, uint256 mlo)
+        internal
+        view
         returns (uint256 hi, uint256 lo)
     {
         assembly {

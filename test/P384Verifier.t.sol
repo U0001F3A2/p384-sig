@@ -41,15 +41,7 @@ contract P384VerifierTest is Test {
      */
     function testValidSignature1() public view {
         bool result = verifier.verifySignature(
-            MESSAGE_HASH_1,
-            PUB_KEY_X_HI,
-            PUB_KEY_X_LO,
-            PUB_KEY_Y_HI,
-            PUB_KEY_Y_LO,
-            R_HI_1,
-            R_LO_1,
-            S_HI_1,
-            S_LO_1
+            MESSAGE_HASH_1, PUB_KEY_X_HI, PUB_KEY_X_LO, PUB_KEY_Y_HI, PUB_KEY_Y_LO, R_HI_1, R_LO_1, S_HI_1, S_LO_1
         );
 
         assertTrue(result, "Valid signature should verify successfully");
@@ -60,15 +52,7 @@ contract P384VerifierTest is Test {
      */
     function testValidSignature2() public view {
         bool result = verifier.verifySignature(
-            MESSAGE_HASH_2,
-            PUB_KEY_X_HI,
-            PUB_KEY_X_LO,
-            PUB_KEY_Y_HI,
-            PUB_KEY_Y_LO,
-            R_HI_2,
-            R_LO_2,
-            S_HI_2,
-            S_LO_2
+            MESSAGE_HASH_2, PUB_KEY_X_HI, PUB_KEY_X_LO, PUB_KEY_Y_HI, PUB_KEY_Y_LO, R_HI_2, R_LO_2, S_HI_2, S_LO_2
         );
 
         assertTrue(result, "Second valid signature should verify successfully");
@@ -81,15 +65,7 @@ contract P384VerifierTest is Test {
         bytes32 wrongMessage = bytes32(uint256(MESSAGE_HASH_1) + 1);
 
         bool result = verifier.verifySignature(
-            wrongMessage,
-            PUB_KEY_X_HI,
-            PUB_KEY_X_LO,
-            PUB_KEY_Y_HI,
-            PUB_KEY_Y_LO,
-            R_HI_1,
-            R_LO_1,
-            S_HI_1,
-            S_LO_1
+            wrongMessage, PUB_KEY_X_HI, PUB_KEY_X_LO, PUB_KEY_Y_HI, PUB_KEY_Y_LO, R_HI_1, R_LO_1, S_HI_1, S_LO_1
         );
 
         assertFalse(result, "Signature with wrong message should fail");
@@ -105,7 +81,7 @@ contract P384VerifierTest is Test {
             PUB_KEY_X_LO,
             PUB_KEY_Y_HI,
             PUB_KEY_Y_LO,
-            R_HI_1 + 1,  // Wrong r_hi
+            R_HI_1 + 1, // Wrong r_hi
             R_LO_1,
             S_HI_1,
             S_LO_1
@@ -127,7 +103,7 @@ contract P384VerifierTest is Test {
             R_HI_1,
             R_LO_1,
             S_HI_1,
-            S_LO_1 + 1  // Wrong s_lo
+            S_LO_1 + 1 // Wrong s_lo
         );
 
         assertFalse(result, "Signature with wrong s should fail");
@@ -139,7 +115,7 @@ contract P384VerifierTest is Test {
     function testInvalidSignatureWrongPublicKey() public view {
         bool result = verifier.verifySignature(
             MESSAGE_HASH_1,
-            PUB_KEY_X_HI + 1,  // Wrong public key X
+            PUB_KEY_X_HI + 1, // Wrong public key X
             PUB_KEY_X_LO,
             PUB_KEY_Y_HI,
             PUB_KEY_Y_LO,
@@ -159,15 +135,7 @@ contract P384VerifierTest is Test {
         uint256 gasBefore = gasleft();
 
         verifier.verifySignature(
-            MESSAGE_HASH_1,
-            PUB_KEY_X_HI,
-            PUB_KEY_X_LO,
-            PUB_KEY_Y_HI,
-            PUB_KEY_Y_LO,
-            R_HI_1,
-            R_LO_1,
-            S_HI_1,
-            S_LO_1
+            MESSAGE_HASH_1, PUB_KEY_X_HI, PUB_KEY_X_LO, PUB_KEY_Y_HI, PUB_KEY_Y_LO, R_HI_1, R_LO_1, S_HI_1, S_LO_1
         );
 
         uint256 gasUsed = gasBefore - gasleft();

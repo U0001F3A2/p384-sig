@@ -13,15 +13,14 @@ import "./FieldO384.sol";
  *      where a = -3 and b is defined below
  */
 contract Curve384 is FieldP384, FieldO384 {
-
     /**
      * @dev Point structure for curve operations
      */
     struct C384Elm {
-        uint256 xhi;  // High 128 bits of x coordinate
-        uint256 xlo;  // Low 256 bits of x coordinate
-        uint256 yhi;  // High 128 bits of y coordinate
-        uint256 ylo;  // Low 256 bits of y coordinate
+        uint256 xhi; // High 128 bits of x coordinate
+        uint256 xlo; // Low 256 bits of x coordinate
+        uint256 yhi; // High 128 bits of y coordinate
+        uint256 ylo; // Low 256 bits of y coordinate
     }
 
     // Curve parameter a (actually a = -3 for NIST curves)
@@ -43,9 +42,7 @@ contract Curve384 is FieldP384, FieldO384 {
      * @param a Destination point
      * @param b Source point
      */
-    function cset(C384Elm memory a, C384Elm memory b)
-        internal pure
-    {
+    function cset(C384Elm memory a, C384Elm memory b) internal pure {
         a.xhi = b.xhi;
         a.xlo = b.xlo;
         a.yhi = b.yhi;
@@ -58,9 +55,7 @@ contract Curve384 is FieldP384, FieldO384 {
      * @param a First point (will be modified to contain result)
      * @param b Second point
      */
-    function cadd(C384Elm memory a, C384Elm memory b)
-        internal view
-    {
+    function cadd(C384Elm memory a, C384Elm memory b) internal view {
         uint256 lhi;
         uint256 llo;
         uint256 thi;
@@ -92,9 +87,7 @@ contract Curve384 is FieldP384, FieldO384 {
      * @dev Modifies point a in place
      * @param a Point to double
      */
-    function cdbl(C384Elm memory a)
-        internal view
-    {
+    function cdbl(C384Elm memory a) internal view {
         uint256 lhi;
         uint256 llo;
         uint256 thi;
@@ -135,13 +128,11 @@ contract Curve384 is FieldP384, FieldO384 {
      * @param rhi High 128 bits of scalar
      * @param rlo Low 256 bits of scalar
      */
-    function cmul(C384Elm memory a, uint256 rhi, uint256 rlo)
-        internal view
-    {
+    function cmul(C384Elm memory a, uint256 rhi, uint256 rlo) internal view {
         bool running = false;
         C384Elm memory r;
 
-        while(rhi != 0 || rlo != 0) {
+        while (rhi != 0 || rlo != 0) {
             if (rlo & 1 == 1) {
                 if (running) {
                     cadd(r, a);
@@ -175,12 +166,9 @@ contract Curve384 is FieldP384, FieldO384 {
      * @param slo Low 256 bits of signature s
      * @return True if signature is valid
      */
-    function verify(
-        C384Elm memory pub,
-        uint256 m,
-        uint256 rhi, uint256 rlo,
-        uint256 shi, uint256 slo)
-        internal view
+    function verify(C384Elm memory pub, uint256 m, uint256 rhi, uint256 rlo, uint256 shi, uint256 slo)
+        internal
+        view
         returns (bool)
     {
         uint256 uhi;
@@ -189,12 +177,7 @@ contract Curve384 is FieldP384, FieldO384 {
         uint256 vlo;
 
         // Create generator point
-        C384Elm memory g = C384Elm({
-            xhi: gxhi,
-            xlo: gxlo,
-            yhi: gyhi,
-            ylo: gylo
-        });
+        C384Elm memory g = C384Elm({xhi: gxhi, xlo: gxlo, yhi: gyhi, ylo: gylo});
 
         // Calculate s^-1
         (shi, slo) = oinv(shi, slo);
@@ -222,16 +205,9 @@ contract Curve384 is FieldP384, FieldO384 {
      * @notice Precompute generator point multiples for faster verification
      * @dev Call once to populate generatorTable with powers of 2 of G
      */
-    function precomputeGen()
-        public
-    {
-        C384Elm memory g = C384Elm({
-            xhi: gxhi,
-            xlo: gxlo,
-            yhi: gyhi,
-            ylo: gylo
-        });
-        for(uint256 i = 0; i < 383; i++) {
+    function precomputeGen() public {
+        C384Elm memory g = C384Elm({xhi: gxhi, xlo: gxlo, yhi: gyhi, ylo: gylo});
+        for (uint256 i = 0; i < 383; i++) {
             generatorTable[i] = g;
             cdbl(g);
         }
@@ -246,18 +222,9 @@ contract Curve384 is FieldP384, FieldO384 {
      * @param yhi High 128 bits of public key y coordinate
      * @param ylo Low 256 bits of public key y coordinate
      */
-    function precomputePub(
-        uint256 xhi, uint256 xlo,
-        uint256 yhi, uint256 ylo)
-        public
-    {
-        C384Elm memory p = C384Elm({
-            xhi: xhi,
-            xlo: xlo,
-            yhi: yhi,
-            ylo: ylo
-        });
-        for(uint256 i = 0; i < 383; i++) {
+    function precomputePub(uint256 xhi, uint256 xlo, uint256 yhi, uint256 ylo) public {
+        C384Elm memory p = C384Elm({xhi: xhi, xlo: xlo, yhi: yhi, ylo: ylo});
+        for (uint256 i = 0; i < 383; i++) {
             pubkeyTable[i] = p;
             cdbl(p);
         }
@@ -270,12 +237,10 @@ contract Curve384 is FieldP384, FieldO384 {
      * @param rhi High 128 bits of scalar
      * @param rlo Low 256 bits of scalar
      */
-    function cmulgen(C384Elm memory r, uint256 rhi, uint256 rlo)
-        internal view
-    {
+    function cmulgen(C384Elm memory r, uint256 rhi, uint256 rlo) internal view {
         bool running = false;
         uint256 i = 0;
-        while(rhi != 0 || rlo != 0) {
+        while (rhi != 0 || rlo != 0) {
             if (rlo & 1 == 1) {
                 if (running) {
                     cadd(r, generatorTable[i]);
@@ -301,12 +266,10 @@ contract Curve384 is FieldP384, FieldO384 {
      * @param rhi High 128 bits of scalar
      * @param rlo Low 256 bits of scalar
      */
-    function cmulpub(C384Elm memory r, uint256 rhi, uint256 rlo)
-        internal view
-    {
+    function cmulpub(C384Elm memory r, uint256 rhi, uint256 rlo) internal view {
         bool running = false;
         uint256 i = 0;
-        while(rhi != 0 || rlo != 0) {
+        while (rhi != 0 || rlo != 0) {
             if (rlo & 1 == 1) {
                 if (running) {
                     cadd(r, pubkeyTable[i]);
@@ -336,13 +299,7 @@ contract Curve384 is FieldP384, FieldO384 {
      * @param slo Low 256 bits of signature s
      * @return True if signature is valid
      */
-    function verify_fast(
-        uint256 m,
-        uint256 rhi, uint256 rlo,
-        uint256 shi, uint256 slo)
-        internal view
-        returns (bool)
-    {
+    function verify_fast(uint256 m, uint256 rhi, uint256 rlo, uint256 shi, uint256 slo) internal view returns (bool) {
         uint256 uhi;
         uint256 ulo;
         uint256 vhi;

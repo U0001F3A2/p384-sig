@@ -9,7 +9,6 @@ import "./Curve384.sol";
  * @dev Provides both basic and optimized verification methods
  */
 contract P384Verifier is Curve384 {
-
     /**
      * @notice Verify a P-384 ECDSA signature (basic version)
      * @param messageHash Hash of the message that was signed
@@ -35,12 +34,7 @@ contract P384Verifier is Curve384 {
         uint256 sLo
     ) public view returns (bool) {
         // Create public key point
-        C384Elm memory pub = C384Elm({
-            xhi: publicKeyXHi,
-            xlo: publicKeyXLo,
-            yhi: publicKeyYHi,
-            ylo: publicKeyYLo
-        });
+        C384Elm memory pub = C384Elm({xhi: publicKeyXHi, xlo: publicKeyXLo, yhi: publicKeyYHi, ylo: publicKeyYLo});
 
         // Verify signature
         return verify(pub, uint256(messageHash), rHi, rLo, sHi, sLo);
@@ -57,13 +51,11 @@ contract P384Verifier is Curve384 {
      * @param sLo Low 256 bits of signature s component
      * @return bool True if signature is valid, false otherwise
      */
-    function verifySignatureFast(
-        bytes32 messageHash,
-        uint256 rHi,
-        uint256 rLo,
-        uint256 sHi,
-        uint256 sLo
-    ) public view returns (bool) {
+    function verifySignatureFast(bytes32 messageHash, uint256 rHi, uint256 rLo, uint256 sHi, uint256 sLo)
+        public
+        view
+        returns (bool)
+    {
         return verify_fast(uint256(messageHash), rHi, rLo, sHi, sLo);
     }
 
@@ -85,12 +77,9 @@ contract P384Verifier is Curve384 {
      * @param publicKeyYHi High 128 bits of public key Y coordinate
      * @param publicKeyYLo Low 256 bits of public key Y coordinate
      */
-    function setupPublicKeyTable(
-        uint256 publicKeyXHi,
-        uint256 publicKeyXLo,
-        uint256 publicKeyYHi,
-        uint256 publicKeyYLo
-    ) public {
+    function setupPublicKeyTable(uint256 publicKeyXHi, uint256 publicKeyXLo, uint256 publicKeyYHi, uint256 publicKeyYLo)
+        public
+    {
         precomputePub(publicKeyXHi, publicKeyXLo, publicKeyYHi, publicKeyYLo);
     }
 }
